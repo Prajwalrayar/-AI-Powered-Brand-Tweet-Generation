@@ -2,8 +2,11 @@
 
 AI-powered on-brand tweet generator built with **Java/Spring Boot** and **OpenAI (GPT-4o-mini via OpenRouter)**. Input your brand details and get 10 tailored tweets across four styles — engaging, promotional, witty, and informative.
 
+### 🔗 [Live Demo](https://brand-tweet-generation-using-ai.onrender.com)
+
 ![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen?logo=springboot)
+![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-blueviolet?logo=render)
 
 ---
 
@@ -113,6 +116,16 @@ src/
 | GET    | `/`         | Landing page                         |
 | GET    | `/app`      | Tweet generator interface            |
 | POST   | `/generate` | Generate tweets from brand details   |
+
+---
+
+## 🌐 Deployment
+
+This project is deployed on **[Render](https://render.com)** using Docker.
+
+🔗 **Live Demo:** [https://brand-tweet-generation-using-ai.onrender.com](https://brand-tweet-generation-using-ai.onrender.com)
+
+> **Note:** The app runs on Render's free tier, so it may take ~50 seconds to wake up on the first visit after inactivity.
 
 ---
 

@@ -4,7 +4,6 @@ AI-powered on-brand tweet generator built with **Java/Spring Boot** and **OpenAI
 
 ![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen?logo=springboot)
-![License](https://img.shields.io/badge/License-MIT-blue)
 
 ---
 

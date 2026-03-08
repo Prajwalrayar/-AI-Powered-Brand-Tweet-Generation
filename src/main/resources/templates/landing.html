@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandTweet AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/landing.css}" href="/css/landing.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+
+    <div class="floating-tweets" id="floatingTweets"></div>
+
+    <div class="content">
+        <!-- Marquee strip ABOVE heading -->
+        <div class="marquee-strip above">
+            <div class="marquee-track" id="trackAbove"></div>
+        </div>
+
+        <h1 class="title">
+            <span class="gradient">AI&#8209;Powered Brand<br/>Tweet Generation</span>
+        </h1>
+
+        <!-- Marquee strip BELOW heading -->
+        <div class="marquee-strip below">
+            <div class="marquee-track" id="trackBelow"></div>
+        </div>
+
+        <p class="subtitle">
+            Decode any brand&#8217;s unique voice, tone &amp; personality with AI &#8212; instantly craft
+            <strong>10 publish&#8209;ready tweets</strong> that authentically mirror their identity.
+        </p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">&#x1F3AF;</div>
+                Brand Voice Analysis
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#x1F4DD;</div>
+                10 Styled Tweets
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#x26A1;</div>
+                Instant Results
+            </div>
+        </div>
+
+        <div class="cta-wrap">
+            <div class="pulse-ring"></div>
+            <a href="/app" class="cta-btn">
+                Tweets
+                <span class="cta-arrow">&rarr;</span>
+            </a>
+        </div>
+
+    </div>
+
+    <footer class="landing-footer">
+        <div class="footer-glow-line"></div>
+        <div class="footer-badges">
+            <span class="footer-badge"><span class="badge-dot blue"></span>Built with Spring Boot</span>
+            <span class="footer-badge"><span class="badge-dot purple"></span>AI Brand Analysis</span>
+        </div>
+        <p class="footer-copy">&copy; 2026 BrandTweet AI &mdash; Crafted with precision &middot; <a href="/app">Launch App</a></p>
+    </footer>
+
+    <script th:src="@{/js/landing.js}" src="/js/landing.js"></script>
+</body>
+</html>

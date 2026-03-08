@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandTweet AI &#8212; On-Brand Tweet Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body>
+    <div class="topbar"></div>
+
+    <!-- Back to home (top-left corner) -->
+    <a href="/" class="header-back">&larr; Back to home</a>
+
+    <!-- Theme toggle (top-right corner) -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <span class="theme-label" id="themeLabel">Light Mode</span>
+    </button>
+
+    <!-- Floating background icons -->
+    <div class="floating-icons" id="floatingIcons"></div>
+
+    <!-- Background glows -->
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+
+    <div class="container">
+        <header>
+            <h1>BrandTweet AI</h1>
+            <p class="header-subtitle">
+                Analyse any brand&#8217;s voice and generate <strong>10 on&#8209;brand tweets</strong> &#8212; powered by AI
+            </p>
+        </header>
+
+        <!-- Brand Details Card -->
+        <div class="card card-form">
+            <div class="card-header">
+                <div class="card-icon purple">&#x270F;&#xFE0F;</div>
+                <div>
+                    <h2>Brand Details</h2>
+                    <p>Fill in your brand info &mdash; AI handles the rest</p>
+                </div>
+                <span class="ai-chip">&#x2728; AI Powered</span>
+            </div>
+            <form id="brandForm">
+                <div class="form-section">
+                    <div class="form-section-label"><span class="section-num">01</span> <span class="section-text">Brand Identity</span></div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Brand Name <span class="badge">optional</span></label>
+                            <input type="text" id="brand_name" placeholder="e.g. Nike, Zomato, Apple">
+                        </div>
+                        <div class="form-group">
+                            <label>Industry / Category <span class="badge">optional</span></label>
+                            <input type="text" id="industry" placeholder="e.g. Food delivery, Fashion, Tech">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-divider"></div>
+                <div class="form-section">
+                    <div class="form-section-label"><span class="section-num">02</span> <span class="section-text">Campaign Setup</span></div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Campaign Objective <span class="required-dot"></span></label>
+                            <select id="campaign_objective">
+                                <option value="">Select an objective...</option>
+                                <option value="engagement">Engagement &#8212; spark conversations</option>
+                                <option value="promotion">Promotion &#8212; drive sales / signups</option>
+                                <option value="awareness">Awareness &#8212; brand visibility</option>
+                                <option value="education">Education &#8212; inform &amp; educate</option>
+                                <option value="community">Community &#8212; build loyalty</option>
+                                <option value="launch">Launch &#8212; new product / feature</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Brand Tone <span class="badge">optional</span></label>
+                            <input type="text" id="additional_context" placeholder="e.g. witty, bold, minimal, humorous">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-divider"></div>
+                <div class="form-section">
+                    <div class="form-section-label"><span class="section-num">03</span> <span class="section-text">Brand Story</span></div>
+                    <div class="form-group full">
+                        <label>About The Brand / Products</label>
+                        <textarea id="about_products" rows="3" placeholder="Describe the brand, its products, key differentiators, target market..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    <span class="btn-shimmer"></span>
+                    <span class="btn-content">
+                        <svg class="btn-spark" id="btnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span id="btnText">Generate Tweets</span>
+                        <div class="spinner" id="btnSpinner" style="display:none;"></div>
+                    </span>
+                </button>
+            </form>
+
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading-steps">
+                    <div class="loading-step" id="step1">
+                        <div class="step-indicator">1</div>
+                        <span class="step-label">Analysing brand voice &amp; identity...</span>
+                    </div>
+                    <div class="loading-step" id="step2">
+                        <div class="step-indicator">2</div>
+                        <span class="step-label">Generating on-brand tweets...</span>
+                    </div>
+                    <div class="loading-step" id="step3">
+                        <div class="step-indicator">3</div>
+                        <span class="step-label">Formatting results</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-msg" id="errorMsg"></div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results">
+            <div class="card" id="voiceCard">
+                <div class="card-header">
+                    <div class="card-icon green">&#x1F3AF;</div>
+                    <div>
+                        <h2>Brand Voice Analysis</h2>
+                        <p>How your brand communicates, distilled</p>
+                    </div>
+                </div>
+                <ul class="voice-bullets" id="voiceBullets"></ul>
+                <div class="meta-tags" id="metaTags"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">&#x26A1;</div>
+                    <div>
+                        <h2>Generated Tweets</h2>
+                        <p>Ready to post &#8212; each one crafted in your brand's voice</p>
+                    </div>
+                </div>
+                <div class="tweets-toolbar">
+                    <span class="tweets-count" id="tweetsCount">10 tweets generated</span>
+                    <button class="btn-copy-all" id="copyAllBtn">&#x1F4CB; Copy All</button>
+                </div>
+                <div class="tweets-list" id="tweetsList"></div>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <div class="footer-glow-line"></div>
+            <div class="footer-badges">
+                <span class="footer-badge"><span class="badge-dot green"></span>Spring Boot</span>
+                <span class="footer-badge"><span class="badge-dot blue"></span>AI Powered</span>
+            </div>
+            <p class="footer-copy">&copy; 2026 BrandTweet AI &mdash; Crafted with precision &middot; <a href="/">Home</a></p>
+        </footer>
+    </div>
+
+    <script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

@@ -22,8 +22,7 @@ AI-powered on-brand tweet generator built with **Java/Spring Boot** and **OpenAI
 
 | Layer       | Technology                        |
 |-------------|-----------------------------------|
-| Backend     | Java 17, Spring Boot 3.2.5       |
-| Templating  | Thymeleaf                         |
+| Backend     | Java 17, Spring Boot 3.2.5        |
 | HTTP Client | Spring WebFlux (WebClient)        |
 | AI Provider | OpenRouter API (GPT-4o-mini)      |
 | Frontend    | HTML, CSS, JavaScript             |
